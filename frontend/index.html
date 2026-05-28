@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <h1>Project Estimator</h1>
+    <span class="header-sub">Cost estimation &amp; reporting tool</span>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- LEFT PANEL -->
+  <aside class="left-panel">
+
+    <!-- Project Selection -->
+    <div class="card">
+      <h2>Project</h2>
+      <div class="project-row">
+        <select id="project-select">
+          <option value="">— Select a project —</option>
+        </select>
+        <button id="btn-new-project" class="btn-secondary">+ New</button>
+      </div>
+      <div id="new-project-form" class="hidden mt-8">
+        <div class="input-row">
+          <input type="text" id="new-project-name" placeholder="Project name" maxlength="255">
+          <button id="btn-save-project" class="btn-primary">Save</button>
+          <button id="btn-cancel-project" class="btn-ghost">✕</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estimate Header -->
+    <div class="card" id="card-estimate-header">
+      <h2>Estimate Details</h2>
+      <div class="form-grid">
+        <label>Person Day Cost (£)</label>
+        <input type="number" id="person-day-cost" min="0" step="0.01" placeholder="e.g. 750">
+
+        <label>Start Date</label>
+        <input type="date" id="start-date">
+
+        <label>End Date</label>
+        <input type="date" id="end-date">
+
+        <label>Contingency (%)</label>
+        <input type="number" id="contingency-pct" min="0" step="0.01" value="0">
+
+        <label>VAT (%)</label>
+        <input type="number" id="vat-pct" min="0" step="0.01" value="20">
+      </div>
+      <button id="btn-save-estimate" class="btn-primary mt-12">Save Estimate Header</button>
+      <span id="estimate-saved-badge" class="badge-saved hidden">Saved</span>
+    </div>
+
+    <!-- Add Item -->
+    <div class="card" id="card-add-item">
+      <h2>Add Line Item</h2>
+      <div class="form-grid">
+        <label>Cost Centre</label>
+        <select id="cost-centre-select"></select>
+
+        <label id="topic-label">Topic</label>
+        <select id="topic-select"></select>
+
+        <label id="misc-label-label" class="hidden">Label <span class="required">*</span></label>
+        <input type="text" id="misc-label" class="hidden" placeholder="Describe this item">
+
+        <label>Label (optional)</label>
+        <input type="text" id="item-label" placeholder="e.g. Sprint 1 – Frontend">
+
+        <label>Person Days</label>
+        <input type="number" id="person-days" min="0" step="0.5" placeholder="0">
+      </div>
+      <div class="line-preview">
+        Line cost: <strong>£<span id="line-cost-preview">0.00</span></strong>
+      </div>
+      <button id="btn-add-row" class="btn-primary mt-8">+ Add Row</button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN PANEL -->
+  <main class="main-panel">
+
+    <!-- Items Table -->
+    <div class="card" id="card-items">
+      <div class="card-header-row">
+        <h2>Estimate Items</h2>
+        <div id="report-actions" class="hidden">
+          <button id="btn-generate-report" class="btn-secondary">Generate Report</button>
+          <button id="btn-download-pdf" class="btn-secondary">Download PDF</button>
+          <button id="btn-print" class="btn-secondary">Print</button>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        Select a project and save the estimate header to start adding items.
+      </div>
+
+      <table id="items-table" class="hidden">
+        <thead>
+          <tr>
+            <th>Cost Centre</th>
+            <th>Topic</th>
+            <th>Label</th>
+            <th class="right">Days</th>
+            <th class="right">Line Cost (£)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="items-tbody"></tbody>
+        <tfoot id="items-tfoot"></tfoot>
+      </table>
+    </div>
+
+    <!-- Summary -->
+    <div class="card hidden" id="card-summary">
+      <h2>Cost Summary</h2>
+      <div id="summary-content"></div>
+    </div>
+
+    <!-- Inline Report -->
+    <div class="card hidden" id="card-report">
+      <div class="card-header-row">
+        <h2>Report Preview</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btn-print-report" class="btn-secondary">🖨 Print</button>
+          <button id="btn-close-report" class="btn-ghost">✕ Close</button>
+        </div>
+      </div>
+      <iframe id="report-frame" title="Report preview"></iframe>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
